@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Simple Resume Generator</title>
+  <style>
+    body { font-family: Inter, Arial, sans-serif; background: linear-gradient(135deg,#eef2ff,#e6fffa); margin:0; padding:40px; display:flex; justify-content:center; }
+    .card { background:white; width:100%; max-width:760px; border-radius:12px; padding:26px 28px; box-shadow:0 6px 30px rgba(16,24,40,0.08); }
+    h1 { margin:0 0 8px; color:#0f172a; font-size:24px; }
+    p.lead { color:#475569; margin:0 0 18px; }
+    .grid { display:grid; grid-template-columns: repeat(2, 1fr); gap:12px; }
+    label { font-weight:600; color:#0f172a; font-size:13px; }
+    input, textarea { width:100%; padding:10px; border-radius:8px; border:1px solid #e6e9f2; margin-top:6px; font-size:14px; }
+    textarea { min-height:90px; resize:vertical; }
+    .full { grid-column: 1 / -1; }
+    button { background:#2563eb; color:white; border:none; padding:12px 18px; border-radius:10px; cursor:pointer; font-weight:600; margin-top:12px; }
+    .note { margin-top:12px; color:#475569; font-size:13px; }
+    @media (max-width:700px){ .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Simple Resume Generator</h1>
+    <p class="lead">Fill the fields below and click <strong>Generate Resume</strong>. The resume will be stored in your S3 bucket and a download link will be shown.</p>
+
+    <form action="/generate" method="post">
+      <div class="grid">
+        <div>
+          <label>Full name</label>
+          <input name="full_name" required placeholder="John Doe">
+        </div>
+        <div>
+          <label>Email</label>
+          <input name="email" type="email" required placeholder="you@example.com">
+        </div>
+
+        <div>
+          <label>Phone</label>
+          <input name="phone" placeholder="+91 9XXXXXXXXX" required>
+        </div>
+        <div>
+          <label>Degree</label>
+          <input name="degree" placeholder="B.Sc. Computer Science">
+        </div>
+
+        <div>
+          <label>Institution</label>
+          <input name="institution" placeholder="XYZ University">
+        </div>
+        <div>
+          <label>Graduation Year</label>
+          <input name="grad_year" placeholder="2024">
+        </div>
+
+        <div class="full">
+          <label>Career Objective</label>
+          <textarea name="objective" placeholder="Short objective..." required></textarea>
+        </div>
+
+        <div class="full">
+          <label>Skills (comma separated)</label>
+          <textarea name="skills" placeholder="Python, AWS, HTML..." ></textarea>
+        </div>
+
+        <div class="full">
+          <label>Projects / Experience</label>
+          <textarea name="projects" placeholder="Project 1 — ..."></textarea>
+        </div>
+      </div>
+
+      <button type="submit">Generate Resume</button>
+      <p class="note">Change AWS keys & bucket inside <code>app.py</code> (top) before running.</p>
+    </form>
+  </div>
+</body>
+</html>
